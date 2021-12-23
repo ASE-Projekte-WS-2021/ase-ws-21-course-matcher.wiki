@@ -1,9 +1,13 @@
-Welcome to the ase-ws-21-course-matcher wiki!
+Git workflow
 
 Branches:
 - master
-- dev
-- features
+- develop
+- feature/**
+
+Create Feature Branch: 
+- New branch from develop 
+- E.g. Name "feature/#1-implement-login (Start with feature/<<issue-number>>-issue-name)
 
 Commit Messages:
-- #issue_num description in simple past
+- #<<issue-number>> description in simple past
