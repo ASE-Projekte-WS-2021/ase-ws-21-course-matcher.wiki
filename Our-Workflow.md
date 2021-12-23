@@ -6,4 +6,4 @@ Branches:
 - features
 
 Commit Messages:
-- #feature_num description in simple past
+- #issue_num description in simple past
