@@ -31,5 +31,9 @@
 - Merge request are always reviewed by another person before being merged
 
 
-
-
+**Reviews:**
+- Reviewers: Erik, Michi, Markus, Nici, Tina
+- Check Code Quality
+- Test APK and find Bugs
+- Logs / Magic Numbers / marked statements in IDE / ...
+- Sth. found: Comment in Github
