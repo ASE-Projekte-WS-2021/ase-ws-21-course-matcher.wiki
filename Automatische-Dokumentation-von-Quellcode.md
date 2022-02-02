@@ -24,7 +24,7 @@ _**Ein fertiges Beispiel könnte somit wie folgt aussehen:**_
 ## 2. Dokumentation erstellen
 Um die eigentliche Dokumentation erstellen verwenden wir im Folgenden [Doxygen](https://www.doxygen.nl/index.html). Doxygen ist ein Tool, mit welchem eine Dokumentation aus den hinzufügten Kommentaren erstellt werden kann. Diese Dokumentation kann sowohl als HTML, aber auch als LaTeX oder PDF generiert werden.
 
-Um Doxygen für das Projekt verwenden zu können, bedarf es zunächst lediglich einer Konfigurations-Datei, welche im Wurzelverzeichnis des Projektes angelegt werden sollte. Diese kann entweder händisch oder über die Doxygen-CLI erzeugt werden. Eine Liste an möglichen Konfigurationsparametern kann [hier](https://www.doxygen.nl/manual/config.html) gefunden werden.
+Um Doxygen für das Projekt verwenden zu können, bedarf es zunächst lediglich einer Konfigurations-Datei, welche im Wurzelverzeichnis des Projektes angelegt werden sollte (diese Datei besitzt keine Datei-Endung, kann also bspw. mit `Doxyfile` benannt werden). Diese kann entweder händisch oder über die Doxygen-CLI erzeugt werden. Eine Liste an möglichen Konfigurationsparametern kann [hier](https://www.doxygen.nl/manual/config.html) gefunden werden.
 
 Da wir die Dokumentation nicht nur für uns selbst, sondern auch für andere Teammitglieder bereitstellen wollen, soll diese natürlich auch online verfügbar sein. Deshalb werden wir im nächsten Schritt eine Github-Action aufsetzen, mit der eine Github-Page aufgesetzt wird und immer den aktuellsten Stand des Codes dokumentiert.
 
@@ -35,6 +35,8 @@ Damit die Dokumentation auch immer tagesaktuell oder gegebenenfalls sozusagen "P
 1. Neuen Branch für die Github-Page erstellen bspw. `documentation`
 2. In die Repository-`Settings` gehen und links im Menü `Pages`auswählen
 3. Als `Source` den zuvor erstellen `documentation` Branch auswählen
+
+_Falls gewünscht kann hier auch eine eigene Domain hinterlegt werden._
 
 ## 4. Github Action einrichten
 Damit unser kommentierter Quellcode nun auch immer aktuell in der Dokumentation zu finden ist, wollen wir diesen über eine Action automatisch deployen. Das heißt, dass wir bspw. beim Pushen auf den Master oder Dev Branch einen neuen build der Github Page anstoßen wollen.
@@ -62,7 +64,7 @@ jobs:
       - name: Doxygen Action
         uses: mattnotmitt/doxygen-action@v1.1.0
         with:
-          doxyfile-path: ./Doxyfile
+          doxyfile-path: ./Doxyfile # Path to the previously generated Doxygen-Config file in the root directory
           working-directory: .
 
       # Deploy the HTML documentation to GitHub Pages
@@ -74,6 +76,7 @@ jobs:
           enable_jekyll: false
           allow_empty_commit: false
           force_orphan: true
-          publish_branch: documentation
+          publish_branch: documentation # Previously created branch used for the projects documentation
 ```
 
+Mit diesem Setup ist es nun möglich, neue Änderungen im Quellcode auf den master-branch zu pushen und automatisch eine Github-Page mit der Dokumentation zu erstellen. 
