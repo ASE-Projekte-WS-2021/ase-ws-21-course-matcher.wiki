@@ -17,3 +17,63 @@ Sofern die Methoden einen Wert zurückgibt, sollte dieser hinter der `@return` A
 _**Ein fertiges Beispiel könnte somit wie folgt aussehen:**_
 
 <img src="https://github.com/ASE-Projekte-WS-2021/ase-ws-21-course-matcher/blob/doc-assets/example-finished-javadoc.png" width="600px" />
+
+
+***
+
+## 2. Dokumentation erstellen
+Um die eigentliche Dokumentation erstellen verwenden wir im Folgenden [Doxygen](https://www.doxygen.nl/index.html). Doxygen ist ein Tool, mit welchem eine Dokumentation aus den hinzufügten Kommentaren erstellt werden kann. Diese Dokumentation kann sowohl als HTML, aber auch als LaTeX oder PDF generiert werden.
+
+Um Doxygen für das Projekt verwenden zu können, bedarf es zunächst lediglich einer Konfigurations-Datei, welche im Wurzelverzeichnis des Projektes angelegt werden sollte. Diese kann entweder händisch oder über die Doxygen-CLI erzeugt werden. Eine Liste an möglichen Konfigurationsparametern kann [hier](https://www.doxygen.nl/manual/config.html) gefunden werden.
+
+Da wir die Dokumentation nicht nur für uns selbst, sondern auch für andere Teammitglieder bereitstellen wollen, soll diese natürlich auch online verfügbar sein. Deshalb werden wir im nächsten Schritt eine Github-Action aufsetzen, mit der eine Github-Page aufgesetzt wird und immer den aktuellsten Stand des Codes dokumentiert.
+
+## 3. Github-Pages einrichten
+Damit die Dokumentation auch immer tagesaktuell oder gegebenenfalls sozusagen "Push"-Aktuell zur Verfügung steht, wollen wir uns das Ökosystem von Github zu Nutze machen. Hierfür wollen wir zunächst unser Repository für Github Pages freischalten.
+
+### Dies geschieht wie folgt:
+1. Neuen Branch für die Github-Page erstellen bspw. `documentation`
+2. In die Repository-`Settings` gehen und links im Menü `Pages`auswählen
+3. Als `Source` den zuvor erstellen `documentation` Branch auswählen
+
+## 4. Github Action einrichten
+Damit unser kommentierter Quellcode nun auch immer aktuell in der Dokumentation zu finden ist, wollen wir diesen über eine Action automatisch deployen. Das heißt, dass wir bspw. beim Pushen auf den Master oder Dev Branch einen neuen build der Github Page anstoßen wollen.
+
+## Dies kann wie folgt erstellt werden:
+1. Zunächst muss im Root-Verzeichnis des Repositories folgendes Verzeichnis erstellt werden: `.github/workflows``
+2. In diesem erstellen wir dann eine `.yml` Datei, in der wir die Details unserer Action definieren wollen und nennen diese z.B. `generate-doc.yml`.
+3. In dieser Datei muss nun definiert werden, was passieren soll, wenn wir auf einen von uns definierten Branch pushen. Ein Beispiel ist im folgenden angegeben:
+
+```yml
+name: Documentation
+
+on:
+  push:
+    branches: [master]
+
+jobs:
+  build-documentation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v2
+
+      # Build the HTML documentation
+      - name: Doxygen Action
+        uses: mattnotmitt/doxygen-action@v1.1.0
+        with:
+          doxyfile-path: ./Doxyfile
+          working-directory: .
+
+      # Deploy the HTML documentation to GitHub Pages
+      - name: GH Pages Deployment
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./doc/html/
+          enable_jekyll: false
+          allow_empty_commit: false
+          force_orphan: true
+          publish_branch: documentation
+```
+
