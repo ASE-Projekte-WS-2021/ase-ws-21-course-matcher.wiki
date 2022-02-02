@@ -34,14 +34,17 @@ Damit die Dokumentation auch immer tagesaktuell oder gegebenenfalls sozusagen "P
 ### Dies geschieht wie folgt:
 1. Neuen Branch für die Github-Page erstellen bspw. `documentation`
 2. In die Repository-`Settings` gehen und links im Menü `Pages`auswählen
+<img src="https://github.com/ASE-Projekte-WS-2021/ase-ws-21-course-matcher/blob/doc-assets/github-repo-pages.png" width="450px"/>
+
 3. Als `Source` den zuvor erstellen `documentation` Branch auswählen
+<img src="https://github.com/ASE-Projekte-WS-2021/ase-ws-21-course-matcher/blob/doc-assets/github-repo-branch.png" width="650px"/>
 
 _Falls gewünscht kann hier auch eine eigene Domain hinterlegt werden._
 
 ## 4. Github Action einrichten
 Damit unser kommentierter Quellcode nun auch immer aktuell in der Dokumentation zu finden ist, wollen wir diesen über eine Action automatisch deployen. Das heißt, dass wir bspw. beim Pushen auf den Master oder Dev Branch einen neuen build der Github Page anstoßen wollen.
 
-## Dies kann wie folgt erstellt werden:
+### Dies kann wie folgt erstellt werden:
 1. Zunächst muss im Root-Verzeichnis des Repositories folgendes Verzeichnis erstellt werden: `.github/workflows``
 2. In diesem erstellen wir dann eine `.yml` Datei, in der wir die Details unserer Action definieren wollen und nennen diese z.B. `generate-doc.yml`.
 3. In dieser Datei muss nun definiert werden, was passieren soll, wenn wir auf einen von uns definierten Branch pushen. Ein Beispiel ist im folgenden angegeben:
