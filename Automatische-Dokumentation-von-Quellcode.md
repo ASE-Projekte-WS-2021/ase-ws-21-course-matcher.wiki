@@ -1,4 +1,4 @@
-Im folgenden Tutorial soll dargestellt werden, in welchem gezeigt wird, wie von Anfang bis Ende der gesamte Quellcode eines Java-basierten Projektes automatisch dokumentiert werden kann.
+Im folgenden Tutorial soll der vollständige Ablauf dargestellt werden, wie der gesamte Quellcode eines Java-basierten Projektes automatisch dokumentiert werden kann.
 
 
 ## 1. Erstellen von Kommentaren
