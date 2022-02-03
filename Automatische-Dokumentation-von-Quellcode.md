@@ -88,6 +88,6 @@ Mit diesem Setup ist es nun möglich, neue Änderungen im Quellcode auf den mast
 
 ## 5. Alternative JavaDoc
 Doxygen arbeitet zwar auch mit JavaDoc-Kommenatren (wie oben beschrieben), jedoch kann es auch sinnvoll sein, Dokumentationen zu erstellen, ohne diese Art zu Kommentieren im Code genutzt zu haben, um beispielsweise Beziehungen zwischen Klassen besser verstehen zu können. Hierfür bietet sich Doxygen an, denn verglichen mit JavaDoc kann hier auch eine Dokumentation erstellt werden, ohne die Guidelines der JavaDoc-Kommentare eingehalten zu haben. Eine Visualisierung der Klassenhierarchien bietet zudem auch lediglich Doxygen.    
-<img src="https://github.com/ASE-Projekte-WS-2021/ase-ws-21-course-matcher/blob/doc-assets/doxygen-hierarchy.png" width="750px"/>
+<img src="https://github.com/ASE-Projekte-WS-2021/ase-ws-21-course-matcher/blob/doc-assets/doxygen-hierachy.png" width="750px"/>
   
 Neben diesem Feature werden bei Doxygen noch einige weitere bereitgestellt, die die "abgespeckte" Variante JavaDoc nicht hat. Darunter zählen unter anderem das Setzen von eigenen Tags, die Berücksichtigung und Integration von @todo-Kommenatren in die Dokumentation oder die individuelle Anpassung des Layouts der Dokumentation. Auch die Möglichkeit zum Export der Dokumentation als PDF oder LaTex wird nur bei Doxygen geboten.
