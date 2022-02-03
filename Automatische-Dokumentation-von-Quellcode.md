@@ -82,6 +82,6 @@ jobs:
           publish_branch: documentation # Previously created branch used for the projects documentation
 ```
 
-Mit diesem Setup ist es nun möglich, neue Änderungen im Quellcode auf den master-branch zu pushen und automatisch eine Github-Page mit der Dokumentation zu erstellen. Für folgenden Code-Aussschnitt würde die entstandene Dokumentation dann so aussehen:
-<img src="https://github.com/ASE-Projekte-WS-2021/ase-ws-21-course-matcher/blob/doc-assets/doxygen-code-for-site.png" width="350px"/>
-<img src="https://github.com/ASE-Projekte-WS-2021/ase-ws-21-course-matcher/blob/doc-assets/doxygen-site.png" width="350px"/>
+Mit diesem Setup ist es nun möglich, neue Änderungen im Quellcode auf den master-branch zu pushen und automatisch eine Github-Page mit der Dokumentation zu erstellen. Für folgenden Code-Aussschnitt würde die entstandene Dokumentation dann so aussehen:  
+<img src="https://github.com/ASE-Projekte-WS-2021/ase-ws-21-course-matcher/blob/doc-assets/doxygen-code-for-site.png" width="500px"/>
+<img src="https://github.com/ASE-Projekte-WS-2021/ase-ws-21-course-matcher/blob/doc-assets/doxygen-site.png" width="650px"/>
