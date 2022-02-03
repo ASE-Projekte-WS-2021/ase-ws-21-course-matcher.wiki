@@ -10,7 +10,7 @@ _**WICHTIG:** Nur Kommentare, die mit der Zeichenfolge `/**` beginnen, werden sp
 
 Je nach Aufbau der Methode, werden bereits automatisch die Parameter mit dem Präfix `@param` und, sofern die Funktion einen Wert zurückgibt, `@return` ergänzt.
 
-In der 1. Zeile sollte kurz beschrieben werden, welche Aufgabe die Methode ausführt.
+In der 1. Zeile des Javadoc-Kommentars sollte kurz beschrieben werden, welche Aufgabe die Methode ausführt.
 Sofern Parameter vorhanden sind, sollten diese hinter der `@param Parametername` Angabe näher beschrieben werden
 Sofern die Methoden einen Wert zurückgibt, sollte dieser hinter der `@return` Angabe ebenfalls kurz beschrieben werden.
 
